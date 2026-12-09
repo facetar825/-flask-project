@@ -5,3 +5,5 @@ __pycache__/
 instance/
 *.db
 .build/
+.vs/
+*.pyproj.user
