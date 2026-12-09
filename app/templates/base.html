@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title|default('Мои задачи') }} — ПланДела</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+<nav class="container">
+<a class="brand" href="{{ url_for('tasks.index') }}">
+<span class="brand-icon">✓</span> ПланДела</a>
+{% if current_user.is_authenticated %}
+<div class="nav-right">
+<span>{{ current_user.username }}</span>
+<form method="post" action="{{ url_for('auth.logout') }}">{{ action_form.hidden_tag() }}<button class="text-button">Выйти</button>
+</form>
+</div>
+{% else %}
+<span class="muted">Личный план на каждый день</span>
+{% endif %}
+</nav>
+</header>
+<main class="container">
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<div class="flash {{ category }}" role="status">{{ message }}</div>
+{% endfor %}
+{% block content %}
+{% endblock %}
+</main>
+<footer class="container">ПланДела <span>Учебный проект на Flask</span>
+</footer>
+</body>
+</html>

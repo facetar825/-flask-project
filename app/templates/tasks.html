@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+<div>
+<p class="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</p>
+<h1>Мои задачи</h1>
+<p class="muted">Большие планы начинаются с одного дела.</p>
+</div>
+<a class="button" href="{{ url_for('tasks.create') }}">+ Новая задача</a>
+</div>
+<section class="stats" aria-label="Статистика всех задач">
+<div>
+<span>Всего задач</span>
+<strong>{{ stats.total }}</strong>
+</div>
+<div>
+<span>Завершено</span>
+<strong>{{ stats.done }}</strong>
+</div>
+<div>
+<span>Просрочено</span>
+<strong class="{{ 'danger' if stats.overdue }}">{{ stats.overdue }}</strong>
+</div>
+</section>
+<form class="filters panel" method="get">
+<div>
+<label for="q">Поиск по названию</label>
+<input id="q" name="q" value="{{ query }}" maxlength="120" placeholder="Найти задачу…">
+</div>
+<div>
+<label for="status">Статус</label>
+<select name="status" id="status">
+<option value="">Все статусы</option>
+{% for key, label in statuses.items() %}
+<option value="{{ key }}" {{ 'selected' if status == key }}>{{ label }}</option>
+{% endfor %}
+</select>
+</div>
+<label class="check">
+<input type="checkbox" name="overdue" value="1" {{ 'checked' if overdue }}> Просроченные</label>
+<button class="button secondary">Найти</button>
+<a href="{{ url_for('tasks.index') }}">Сбросить</a>
+</form>
+<div class="list-heading">
+<h2>Список задач</h2>
+<span class="muted">Найдено: {{ tasks|length }}</span>
+</div>
+<section class="task-list">
+{% for task in tasks %}
+<article class="task panel">
+<div class="task-main">
+<div class="tags">
+<span class="tag {{ task.status }}">{{ statuses[task.status] }}</span>
+<span class="priority {{ task.priority }}">{{ priorities[task.priority] }} приоритет</span>
+{% if task.is_overdue %}
+<span class="danger">Срок прошёл</span>
+{% endif %}
+</div>
+<h3>{{ task.title }}</h3>
+{% if task.description %}
+<p class="description">{{ task.description }}</p>
+{% endif %}
+<p class="hint">
+{% if task.due_date %}
+Срок: {{ task.due_date.strftime('%d.%m.%Y') }}
+{% else %}
+Без срока
+{% endif %}
+</p>
+</div>
+<div class="task-actions">
+<a href="{{ url_for('tasks.edit', task_id=task.id) }}">Изменить</a>
+<a class="danger" href="{{ url_for('tasks.delete', task_id=task.id) }}">Удалить</a>
+</div>
+</article>
+{% else %}
+<div class="empty panel">
+<div class="empty-icon">✓</div>
+<h2>Здесь пока нет задач</h2>
+<p class="muted">Создайте первую задачу или измените фильтры.</p>
+<a class="button" href="{{ url_for('tasks.create') }}">Добавить задачу</a>
+</div>
+{% endfor %}
+</section>
+{% endblock %}

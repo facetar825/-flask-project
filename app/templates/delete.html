@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel narrow form-panel">
+<p class="eyebrow">ПОДТВЕРЖДЕНИЕ</p>
+<h1>Удалить задачу?</h1>
+<p>«{{ task.title }}» исчезнет из списка. Восстановить её нельзя.</p>
+<form method="post" class="form-actions">{{ form.hidden_tag() }}<button class="button red">Удалить задачу</button>
+<a href="{{ url_for('tasks.index') }}">Отмена</a>
+</form>
+</section>
+{% endblock %}

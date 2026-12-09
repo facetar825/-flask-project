@@ -1,0 +1,7 @@
+{% macro field(input) %}
+<div class="field">{{ input.label }}{{ input(aria_invalid='true' if input.errors else 'false') }}
+{% for error in input.errors %}
+<p class="field-error" role="alert">{{ error }}</p>
+{% endfor %}
+</div>
+{% endmacro %}

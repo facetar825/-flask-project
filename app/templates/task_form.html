@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from '_fields.html' import field %}
+{% block content %}
+<div class="narrow">
+<a href="{{ url_for('tasks.index') }}">← К списку задач</a>
+<h1>{{ title }}</h1>
+<form class="panel form-panel" method="post">{{ form.hidden_tag() }}{{ field(form.title) }}{{ field(form.description) }}<div class="form-row">{{ field(form.status) }}{{ field(form.priority) }}</div>{{ field(form.due_date) }}<p class="hint">Срок можно не указывать. Прошедшая дата нужна для учёта уже просроченных дел.</p>
+<div class="form-actions">{{ form.submit(class='button') }}<a href="{{ url_for('tasks.index') }}">Отмена</a>
+</div>
+</form>
+</div>
+{% endblock %}

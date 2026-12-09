@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% from '_fields.html' import field %}
+{% block content %}
+<div class="auth-layout">
+<section class="intro">
+<p class="eyebrow">МЕНЬШЕ ХАОСА, БОЛЬШЕ ЯСНОСТИ</p>
+<h1>Ваши планы.<br>В одном месте.</h1>
+<p class="lead">Записывайте задачи, отмечайте прогресс и держите сроки под контролем.</p>
+<div class="intro-note">01 &nbsp; Запланируйте<br>02 &nbsp; Приступайте к работе<br>03 &nbsp; Отметьте результат</div>
+</section>
+<section class="panel auth-panel">
+<h2>{{ title }}</h2>
+<p class="muted">
+{% if register %}
+У каждого пользователя свой список задач.
+{% else %}
+Войдите, чтобы продолжить работу с задачами.
+{% endif %}
+</p>
+<form method="post">{{ form.hidden_tag() }}{{ field(form.username) }}{{ field(form.password) }}
+{% if register %}
+<p class="hint">Логин: 3–30 латинских букв, цифр или _. Пароль: от 8 символов.</p>{{ field(form.confirm) }}
+{% endif %}
+{{ form.submit(class='button full') }}</form>
+<p class="auth-link">
+{% if register %}
+Уже есть аккаунт? <a href="{{ url_for('auth.login') }}">Войти</a>
+{% else %}
+Первый раз здесь? <a href="{{ url_for('auth.register') }}">Создать аккаунт</a>
+{% endif %}
+</p>
+</section>
+</div>
+{% endblock %}
